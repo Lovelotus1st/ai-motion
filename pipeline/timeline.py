@@ -129,7 +129,11 @@ def main() -> int:
             {
                 "id": scene_id,
                 "title": scene["title"],
+                "description": scene.get(
+                    "visualDescription", scene.get("description", "")
+                ),
                 "visualType": scene["visualType"],
+                "visual": {"nodes": scene.get("visualNodes", [])},
                 "startFrame": start_frame,
                 "durationInFrames": duration_frames,
                 "endFrame": end_frame,
@@ -140,6 +144,14 @@ def main() -> int:
                 "subtitleFile": subtitle_public_rel,
                 "narrationStartFrame": start_frame,
                 "subtitleCues": len(cues),
+                "captions": [
+                    {
+                        "start": round(cue.start_seconds, 3),
+                        "end": round(cue.end_seconds, 3),
+                        "text": cue.text,
+                    }
+                    for cue in cues
+                ],
             }
         )
         next_start_frame = end_frame

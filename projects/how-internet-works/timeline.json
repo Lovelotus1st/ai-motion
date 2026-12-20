@@ -9,7 +9,11 @@
     {
       "id": "scene-1",
       "title": "What Is the Internet?",
+      "description": "Bold title card reading 'How the Internet Works' centered on a vertical canvas. Beneath the title, a simple animated globe illustration with connecting lines between small device icons, suggesting a worldwide web of connections.",
       "visualType": "title",
+      "visual": {
+        "nodes": []
+      },
       "startFrame": 0,
       "durationInFrames": 372,
       "endFrame": 372,
@@ -19,12 +23,43 @@
       "narrationFile": "generated/how-internet-works/narration/scene-01.mp3",
       "subtitleFile": "generated/how-internet-works/narration/scene-01.srt",
       "narrationStartFrame": 0,
-      "subtitleCues": 4
+      "subtitleCues": 4,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 2.599,
+          "text": "Every time you open a website you're using"
+        },
+        {
+          "start": 2.6,
+          "end": 6.562,
+          "text": "the internet So what is it Picture a"
+        },
+        {
+          "start": 6.562,
+          "end": 10.286,
+          "text": "giant network of networks millions of computers worldwide"
+        },
+        {
+          "start": 10.288,
+          "end": 11.1,
+          "text": "all connected"
+        }
+      ]
     },
     {
       "id": "scene-2",
       "title": "Your Device Joins a Network",
+      "description": "Animated diagram showing a phone linking to a home router via Wi-Fi waves, then the router connecting to an ISP node. Small packet dots stream along the connection lines, illustrating data breaking into packets and entering the larger network.",
       "visualType": "network",
+      "visual": {
+        "nodes": [
+          "Your Device",
+          "Wi-Fi Router",
+          "Internet Provider",
+          "The Internet"
+        ]
+      },
       "startFrame": 372,
       "durationInFrames": 390,
       "endFrame": 762,
@@ -34,12 +69,45 @@
       "narrationFile": "generated/how-internet-works/narration/scene-02.mp3",
       "subtitleFile": "generated/how-internet-works/narration/scene-02.srt",
       "narrationStartFrame": 372,
-      "subtitleCues": 4
+      "subtitleCues": 4,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 3.362,
+          "text": "It starts with your device Your phone connects"
+        },
+        {
+          "start": 3.362,
+          "end": 5.936,
+          "text": "to a router over Wi-Fi and that router"
+        },
+        {
+          "start": 5.938,
+          "end": 9.186,
+          "text": "links you to your internet provider Your data"
+        },
+        {
+          "start": 9.188,
+          "end": 11.688,
+          "text": "travels out in tiny pieces called packets"
+        }
+      ]
     },
     {
       "id": "scene-3",
       "title": "Packets Find Their Way",
+      "description": "Flow animation of numbered packets traveling hop by hop through a chain of router nodes across a stylized world map, converging on a destination server. Packets snap together into a complete message icon at the endpoint, with a subtle timer motif showing sub-second delivery.",
       "visualType": "flow",
+      "visual": {
+        "nodes": [
+          "Your Computer",
+          "Router",
+          "Router",
+          "Router",
+          "Router",
+          "Destination Server"
+        ]
+      },
       "startFrame": 762,
       "durationInFrames": 415,
       "endFrame": 1177,
@@ -49,7 +117,29 @@
       "narrationFile": "generated/how-internet-works/narration/scene-03.mp3",
       "subtitleFile": "generated/how-internet-works/narration/scene-03.srt",
       "narrationStartFrame": 762,
-      "subtitleCues": 4
+      "subtitleCues": 4,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 3.024,
+          "text": "Each packet carries an address so routers pass"
+        },
+        {
+          "start": 3.025,
+          "end": 5.599,
+          "text": "it along hop by hop to the destination"
+        },
+        {
+          "start": 5.6,
+          "end": 9.462,
+          "text": "computer There the packets reassemble and the page"
+        },
+        {
+          "start": 9.462,
+          "end": 12.538,
+          "text": "loads That's the internet in a blink"
+        }
+      ]
     }
   ]
 }

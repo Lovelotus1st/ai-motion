@@ -15,7 +15,8 @@
       "durationSeconds": 8,
       "narration": "Every time you open a website, you're using the internet. So what is it? Picture a giant network of networks: millions of computers worldwide, all connected.",
       "visualType": "title",
-      "visualDescription": "Bold title card reading 'How the Internet Works' centered on a vertical canvas. Beneath the title, a simple animated globe illustration with connecting lines between small device icons, suggesting a worldwide web of connections."
+      "visualDescription": "Bold title card reading 'How the Internet Works' centered on a vertical canvas. Beneath the title, a simple animated globe illustration with connecting lines between small device icons, suggesting a worldwide web of connections.",
+      "visualNodes": []
     },
     {
       "id": "scene-2",
@@ -23,6 +24,12 @@
       "durationSeconds": 11,
       "narration": "It starts with your device. Your phone connects to a router over Wi-Fi, and that router links you to your internet provider. Your data travels out in tiny pieces called packets.",
       "visualType": "network",
+      "visualNodes": [
+        "Your Device",
+        "Wi-Fi Router",
+        "Internet Provider",
+        "The Internet"
+      ],
       "visualDescription": "Animated diagram showing a phone linking to a home router via Wi-Fi waves, then the router connecting to an ISP node. Small packet dots stream along the connection lines, illustrating data breaking into packets and entering the larger network."
     },
     {
@@ -31,6 +38,14 @@
       "durationSeconds": 11,
       "narration": "Each packet carries an address, so routers pass it along, hop by hop, to the destination computer. There, the packets reassemble and the page loads. That's the internet in a blink.",
       "visualType": "flow",
+      "visualNodes": [
+        "Your Computer",
+        "Router",
+        "Router",
+        "Router",
+        "Router",
+        "Destination Server"
+      ],
       "visualDescription": "Flow animation of numbered packets traveling hop by hop through a chain of router nodes across a stylized world map, converging on a destination server. Packets snap together into a complete message icon at the endpoint, with a subtle timer motif showing sub-second delivery."
     }
   ]
