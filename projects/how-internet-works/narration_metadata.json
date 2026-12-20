@@ -1,0 +1,30 @@
+{
+  "project": "how-internet-works",
+  "voice": "en-US-AriaNeural",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "What Is the Internet?",
+      "audioFile": "public/generated/how-internet-works/narration/scene-01.mp3",
+      "subtitleFile": "public/generated/how-internet-works/narration/scene-01.srt",
+      "durationSeconds": 11.976,
+      "narration": "Every time you open a website, you're using the internet. So what is it? Picture a giant network of networks: millions of computers worldwide, all connected."
+    },
+    {
+      "id": "scene-2",
+      "title": "Your Device Joins a Network",
+      "audioFile": "public/generated/how-internet-works/narration/scene-02.mp3",
+      "subtitleFile": "public/generated/how-internet-works/narration/scene-02.srt",
+      "durationSeconds": 12.576,
+      "narration": "It starts with your device. Your phone connects to a router over Wi-Fi, and that router links you to your internet provider. Your data travels out in tiny pieces called packets."
+    },
+    {
+      "id": "scene-3",
+      "title": "Packets Find Their Way",
+      "audioFile": "public/generated/how-internet-works/narration/scene-03.mp3",
+      "subtitleFile": "public/generated/how-internet-works/narration/scene-03.srt",
+      "durationSeconds": 13.416,
+      "narration": "Each packet carries an address, so routers pass it along, hop by hop, to the destination computer. There, the packets reassemble and the page loads. That's the internet in a blink."
+    }
+  ]
+}

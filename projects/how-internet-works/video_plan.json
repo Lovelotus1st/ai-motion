@@ -1,0 +1,37 @@
+{
+  "project": "how-internet-works",
+  "topic": "How the Internet Works",
+  "audience": "beginners",
+  "format": {
+    "resolution": { "width": 1080, "height": 1920 },
+    "fps": 30,
+    "orientation": "vertical",
+    "targetDurationSeconds": 30
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "What Is the Internet?",
+      "durationSeconds": 8,
+      "narration": "Every time you open a website, you're using the internet. So what is it? Picture a giant network of networks: millions of computers worldwide, all connected.",
+      "visualType": "title",
+      "visualDescription": "Bold title card reading 'How the Internet Works' centered on a vertical canvas. Beneath the title, a simple animated globe illustration with connecting lines between small device icons, suggesting a worldwide web of connections."
+    },
+    {
+      "id": "scene-2",
+      "title": "Your Device Joins a Network",
+      "durationSeconds": 11,
+      "narration": "It starts with your device. Your phone connects to a router over Wi-Fi, and that router links you to your internet provider. Your data travels out in tiny pieces called packets.",
+      "visualType": "network",
+      "visualDescription": "Animated diagram showing a phone linking to a home router via Wi-Fi waves, then the router connecting to an ISP node. Small packet dots stream along the connection lines, illustrating data breaking into packets and entering the larger network."
+    },
+    {
+      "id": "scene-3",
+      "title": "Packets Find Their Way",
+      "durationSeconds": 11,
+      "narration": "Each packet carries an address, so routers pass it along, hop by hop, to the destination computer. There, the packets reassemble and the page loads. That's the internet in a blink.",
+      "visualType": "flow",
+      "visualDescription": "Flow animation of numbered packets traveling hop by hop through a chain of router nodes across a stylized world map, converging on a destination server. Packets snap together into a complete message icon at the endpoint, with a subtle timer motif showing sub-second delivery."
+    }
+  ]
+}

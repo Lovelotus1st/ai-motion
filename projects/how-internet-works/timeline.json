@@ -1,0 +1,55 @@
+{
+  "project": "how-internet-works",
+  "topic": "How the Internet Works",
+  "fps": 30,
+  "paddingSeconds": 0.4,
+  "totalDurationInFrames": 1177,
+  "totalDurationSeconds": 39.233,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "What Is the Internet?",
+      "visualType": "title",
+      "startFrame": 0,
+      "durationInFrames": 372,
+      "endFrame": 372,
+      "startSeconds": 0.0,
+      "durationSeconds": 12.4,
+      "narrationDurationSeconds": 11.976,
+      "narrationFile": "generated/how-internet-works/narration/scene-01.mp3",
+      "subtitleFile": "generated/how-internet-works/narration/scene-01.srt",
+      "narrationStartFrame": 0,
+      "subtitleCues": 4
+    },
+    {
+      "id": "scene-2",
+      "title": "Your Device Joins a Network",
+      "visualType": "network",
+      "startFrame": 372,
+      "durationInFrames": 390,
+      "endFrame": 762,
+      "startSeconds": 12.4,
+      "durationSeconds": 13.0,
+      "narrationDurationSeconds": 12.576,
+      "narrationFile": "generated/how-internet-works/narration/scene-02.mp3",
+      "subtitleFile": "generated/how-internet-works/narration/scene-02.srt",
+      "narrationStartFrame": 372,
+      "subtitleCues": 4
+    },
+    {
+      "id": "scene-3",
+      "title": "Packets Find Their Way",
+      "visualType": "flow",
+      "startFrame": 762,
+      "durationInFrames": 415,
+      "endFrame": 1177,
+      "startSeconds": 25.4,
+      "durationSeconds": 13.833,
+      "narrationDurationSeconds": 13.416,
+      "narrationFile": "generated/how-internet-works/narration/scene-03.mp3",
+      "subtitleFile": "generated/how-internet-works/narration/scene-03.srt",
+      "narrationStartFrame": 762,
+      "subtitleCues": 4
+    }
+  ]
+}
