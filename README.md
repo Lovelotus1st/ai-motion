@@ -11,6 +11,29 @@
 
 Welcome to your Remotion project!
 
+## Project structure
+
+```text
+ai-motion/
+├── public/
+│   └── audio/              # Sound effects and ambient audio; see CREDITS.md
+├── src/
+│   ├── components/
+│   │   ├── Background.tsx  # Animated backdrop and ambient particles
+│   │   ├── Network.tsx     # Nodes, connections, and traveling particles
+│   │   ├── Soundtrack.tsx  # Timed audio cues
+│   │   └── TitleReveal.tsx # Closing title animation
+│   ├── AIMotion.tsx        # Main video composition
+│   ├── Root.tsx            # Remotion composition registration
+│   ├── index.ts            # Remotion entry point
+│   └── theme.ts            # Shared colors, layout, and timing
+├── eslint.config.mjs       # ESLint configuration
+├── package.json            # Dependencies and project scripts
+├── remotion.config.ts      # Remotion configuration
+├── skills-lock.json        # Locked Remotion skills
+└── tsconfig.json           # TypeScript configuration
+```
+
 ## Commands
 
 **Install Dependencies**

@@ -1,0 +1,15 @@
+1
+00:00:00,099 --> 00:00:03,126
+Artificial intelligence finds patterns in information
+
+2
+00:00:03,971 --> 00:00:07,071
+By recognizing relationships it can connect ideas
+
+3
+00:00:07,083 --> 00:00:08,248
+and make predictions
+
+4
+00:00:09,093 --> 00:00:12,071
+These connections help AI produce useful results
