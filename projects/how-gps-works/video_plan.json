@@ -1,0 +1,52 @@
+{
+  "project": "how-gps-works",
+  "topic": "How GPS Finds Your Location",
+  "audience": "beginners",
+  "format": {
+    "resolution": { "width": 1080, "height": 1920 },
+    "fps": 30,
+    "orientation": "vertical",
+    "targetDurationSeconds": 36
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "Signals from Space",
+      "durationSeconds": 10,
+      "narration": "Ever wondered how your phone knows exactly where you are? It listens to GPS: a constellation of satellites circling high above Earth, each one constantly beaming radio signals down to the ground.",
+      "visualType": "title",
+      "visualNodes": [],
+      "visualDescription": "Bold title card reading 'How GPS Finds Your Location' centered on a vertical canvas. Beneath the title, a satellite motif orbiting a stylized Earth, with radiating signal arcs reaching down toward the bottom edge where a small phone icon waits."
+    },
+    {
+      "id": "scene-2",
+      "title": "Measuring the Distance",
+      "durationSeconds": 13,
+      "narration": "Your phone's receiver times how long each signal takes to arrive from a satellite. Multiply that travel time by the speed of light, and you get your distance to that satellite. One distance alone isn't enough, but signals from four satellites intersect to pin your position down.",
+      "visualType": "network",
+      "visualNodes": [
+        "Satellite 1",
+        "Satellite 2",
+        "Satellite 3",
+        "Satellite 4",
+        "Your Phone"
+      ],
+      "visualDescription": "Network diagram of satellite nodes spaced above a central phone receiver node, each satellite linked to the receiver by a signal line. Pulsing signal dots travel down the lines, and expanding distance rings grow around the receiver as each measurement lands, suggesting intersecting ranges."
+    },
+    {
+      "id": "scene-3",
+      "title": "You Are Here",
+      "durationSeconds": 13,
+      "narration": "Where those distance circles overlap is your position, calculated in a heartbeat. Your phone then drops that spot onto a map, and there it is: the little blue dot showing exactly where you're standing.",
+      "visualType": "flow",
+      "visualNodes": [
+        "Signals Received",
+        "Travel Times Measured",
+        "Distances Computed",
+        "Position Calculated",
+        "Blue Dot on Map"
+      ],
+      "visualDescription": "Flow animation stepping down through labeled stages from received satellite signals to travel-time measurements, distance values, and a computed position. The final node shows a map pin card with a glowing blue location dot, completing the journey from raw signals to a marked spot on a map."
+    }
+  ]
+}

@@ -12,7 +12,9 @@ import { NetworkScene } from "../scenes/generic/NetworkScene";
 import { TitleScene } from "../scenes/generic/TitleScene";
 import { SceneCaption } from "../scenes/SceneCaption";
 import { SceneShell } from "../scenes/SceneShell";
+import { ensureStaticMediaExists } from "../timeline/media";
 import { timelineDurationInFrames } from "../timeline/timing";
+import { parseTimeline } from "../timeline/validate";
 import type {
   GenericScene,
   GenericSceneProps,
@@ -69,8 +71,16 @@ export type GenericExplainerProps = {
 };
 
 export const GenericExplainer: React.FC<GenericExplainerProps> = ({
-  timeline,
+  timeline: rawTimeline,
 }) => {
+  // Props can come from defaultProps, Studio or a --props JSON file, so the
+  // timeline is validated (and malformed structure fails loudly) here too,
+  // not only in calculateMetadata.
+  const timeline = parseTimeline(rawTimeline);
+  for (const scene of timeline.scenes) {
+    ensureStaticMediaExists(scene.id, scene.narrationFile);
+  }
+
   const frame = useCurrentFrame();
   const total = timelineDurationInFrames(timeline);
 

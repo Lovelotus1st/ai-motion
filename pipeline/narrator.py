@@ -2,13 +2,15 @@
 
 Experiment 4, step 2: topic-to-video narration pipeline.
 
-Reads projects/<slug>/video_plan.json, synthesizes one MP3 and one SRT per
-scene with edge-tts, measures real durations with ffprobe, and writes
-narration metadata back next to the video plan.
+Reads projects/<slug>/video_plan.json for the project given via --project,
+synthesizes one MP3 and one SRT per scene with edge-tts, measures real
+durations with ffprobe, and writes narration metadata back next to the video
+plan. Generated media lands under public/generated/<slug>/narration/.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -16,11 +18,9 @@ from pathlib import Path
 
 import edge_tts
 
+from paths import PROJECT_ROOT, add_project_arg, resolve_project
+
 VOICE = "en-US-AriaNeural"
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-VIDEO_PLAN_PATH = PROJECT_ROOT / "projects" / "how-internet-works" / "video_plan.json"
-METADATA_PATH = PROJECT_ROOT / "projects" / "how-internet-works" / "narration_metadata.json"
-NARRATION_DIR = PROJECT_ROOT / "public" / "generated" / "how-internet-works" / "narration"
 
 # 100-ns ticks used by the edge-tts word boundary events.
 TICKS_PER_SECOND = 10_000_000
@@ -136,20 +136,30 @@ def probe_duration_seconds(path: Path) -> float:
 
 
 async def main() -> int:
-    plan = json.loads(VIDEO_PLAN_PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_project_arg(parser)
+    paths = resolve_project(parser.parse_args().project)
+
+    plan = json.loads(paths.video_plan_path.read_text(encoding="utf-8"))
+    if plan.get("project") not in (None, paths.slug):
+        print(
+            f"Warning: plan declares project {plan.get('project')!r} "
+            f"but was selected as {paths.slug!r}",
+            file=sys.stderr,
+        )
     scenes = plan.get("scenes", [])
     if not scenes:
-        print(f"No scenes found in {VIDEO_PLAN_PATH}", file=sys.stderr)
+        print(f"No scenes found in {paths.video_plan_path}", file=sys.stderr)
         return 1
 
-    NARRATION_DIR.mkdir(parents=True, exist_ok=True)
+    paths.narration_dir.mkdir(parents=True, exist_ok=True)
 
     scene_entries = []
     for index, scene in enumerate(scenes, start=1):
         scene_id = scene["id"]
         narration = scene["narration"]
-        mp3_path = NARRATION_DIR / f"scene-{index:02d}.mp3"
-        srt_path = NARRATION_DIR / f"scene-{index:02d}.srt"
+        mp3_path = paths.narration_dir / f"scene-{index:02d}.mp3"
+        srt_path = paths.narration_dir / f"scene-{index:02d}.srt"
 
         print(f"Synthesizing {scene_id} -> {mp3_path.name}")
         await synthesize_scene(narration, mp3_path, srt_path)
@@ -172,10 +182,10 @@ async def main() -> int:
         "voice": VOICE,
         "scenes": scene_entries,
     }
-    METADATA_PATH.write_text(
+    paths.narration_metadata_path.write_text(
         json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"Metadata written to {METADATA_PATH}")
+    print(f"Metadata written to {paths.narration_metadata_path}")
     return 0
 
 

@@ -1,0 +1,160 @@
+{
+  "project": "how-gps-works",
+  "topic": "How GPS Finds Your Location",
+  "fps": 30,
+  "paddingSeconds": 0.4,
+  "totalDurationInFrames": 1330,
+  "totalDurationSeconds": 44.333,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "Signals from Space",
+      "description": "Bold title card reading 'How GPS Finds Your Location' centered on a vertical canvas. Beneath the title, a satellite motif orbiting a stylized Earth, with radiating signal arcs reaching down toward the bottom edge where a small phone icon waits.",
+      "visualType": "title",
+      "visual": {
+        "nodes": []
+      },
+      "startFrame": 0,
+      "durationInFrames": 396,
+      "endFrame": 396,
+      "startSeconds": 0.0,
+      "durationSeconds": 13.2,
+      "narrationDurationSeconds": 12.768,
+      "narrationFile": "generated/how-gps-works/narration/scene-01.mp3",
+      "subtitleFile": "generated/how-gps-works/narration/scene-01.srt",
+      "narrationStartFrame": 0,
+      "subtitleCues": 4,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 2.362,
+          "text": "Ever wondered how your phone knows exactly where"
+        },
+        {
+          "start": 2.362,
+          "end": 6.262,
+          "text": "you are It listens to GPS a constellation"
+        },
+        {
+          "start": 6.262,
+          "end": 9.024,
+          "text": "of satellites circling high above Earth each one"
+        },
+        {
+          "start": 9.025,
+          "end": 11.888,
+          "text": "constantly beaming radio signals down to the ground"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "title": "Measuring the Distance",
+      "description": "Network diagram of satellite nodes spaced above a central phone receiver node, each satellite linked to the receiver by a signal line. Pulsing signal dots travel down the lines, and expanding distance rings grow around the receiver as each measurement lands, suggesting intersecting ranges.",
+      "visualType": "network",
+      "visual": {
+        "nodes": [
+          "Satellite 1",
+          "Satellite 2",
+          "Satellite 3",
+          "Satellite 4",
+          "Your Phone"
+        ]
+      },
+      "startFrame": 396,
+      "durationInFrames": 544,
+      "endFrame": 940,
+      "startSeconds": 13.2,
+      "durationSeconds": 18.133,
+      "narrationDurationSeconds": 17.712,
+      "narrationFile": "generated/how-gps-works/narration/scene-02.mp3",
+      "subtitleFile": "generated/how-gps-works/narration/scene-02.srt",
+      "narrationStartFrame": 396,
+      "subtitleCues": 6,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 2.699,
+          "text": "Your phone's receiver times how long each signal"
+        },
+        {
+          "start": 2.7,
+          "end": 6.161,
+          "text": "takes to arrive from a satellite Multiply that"
+        },
+        {
+          "start": 6.162,
+          "end": 8.212,
+          "text": "travel time by the speed of light and"
+        },
+        {
+          "start": 8.212,
+          "end": 11.324,
+          "text": "you get your distance to that satellite One"
+        },
+        {
+          "start": 11.325,
+          "end": 14.212,
+          "text": "distance alone isn't enough but signals from four"
+        },
+        {
+          "start": 14.212,
+          "end": 16.85,
+          "text": "satellites intersect to pin your position down"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "title": "You Are Here",
+      "description": "Flow animation stepping down through labeled stages from received satellite signals to travel-time measurements, distance values, and a computed position. The final node shows a map pin card with a glowing blue location dot, completing the journey from raw signals to a marked spot on a map.",
+      "visualType": "flow",
+      "visual": {
+        "nodes": [
+          "Signals Received",
+          "Travel Times Measured",
+          "Distances Computed",
+          "Position Calculated",
+          "Blue Dot on Map"
+        ]
+      },
+      "startFrame": 940,
+      "durationInFrames": 390,
+      "endFrame": 1330,
+      "startSeconds": 31.333,
+      "durationSeconds": 13.0,
+      "narrationDurationSeconds": 12.576,
+      "narrationFile": "generated/how-gps-works/narration/scene-03.mp3",
+      "subtitleFile": "generated/how-gps-works/narration/scene-03.srt",
+      "narrationStartFrame": 940,
+      "subtitleCues": 5,
+      "captions": [
+        {
+          "start": 0.1,
+          "end": 3.112,
+          "text": "Where those distance circles overlap is your position"
+        },
+        {
+          "start": 3.112,
+          "end": 6.549,
+          "text": "calculated in a heartbeat Your phone then drops"
+        },
+        {
+          "start": 6.55,
+          "end": 8.399,
+          "text": "that spot onto a map and there it"
+        },
+        {
+          "start": 8.4,
+          "end": 10.949,
+          "text": "is the little blue dot showing exactly where"
+        },
+        {
+          "start": 10.95,
+          "end": 11.7,
+          "text": "you're standing"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { TimelineScene } from "../internetTimeline";
-import { COLORS, FONT_STACK, FPS, HEIGHT, WIDTH } from "../theme";
+import { COLORS, FONT_STACK, HEIGHT, WIDTH } from "../theme";
 
 /**
  * Speech-synchronized caption bar for one scene. Cue timings come from the
@@ -18,17 +18,21 @@ const clamp = {
 
 export const SceneCaption: React.FC<{ scene: TimelineScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
+  // Cue times are in seconds: convert them with the fps of the composition
+  // actually rendering this caption, not a global constant, so timelines
+  // with a different fps stay in sync with their narration audio.
+  const { fps } = useVideoConfig();
 
   const active = scene.captions.find((caption) => {
-    const start = Math.round(caption.start * FPS);
-    const end = Math.round(caption.end * FPS);
+    const start = Math.round(caption.start * fps);
+    const end = Math.round(caption.end * fps);
     return frame >= start - CAPTION_FADE && frame <= end + CAPTION_FADE;
   });
 
   if (!active) return null;
 
-  const start = Math.round(active.start * FPS);
-  const end = Math.round(active.end * FPS);
+  const start = Math.round(active.start * fps);
+  const end = Math.round(active.end * fps);
   const opacity =
     interpolate(frame, [start - CAPTION_FADE, start], [0, 1], clamp) *
     interpolate(frame, [end, end + CAPTION_FADE], [1, 0], clamp);

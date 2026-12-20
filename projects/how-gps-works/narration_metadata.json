@@ -1,0 +1,30 @@
+{
+  "project": "how-gps-works",
+  "voice": "en-US-AriaNeural",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "Signals from Space",
+      "audioFile": "public/generated/how-gps-works/narration/scene-01.mp3",
+      "subtitleFile": "public/generated/how-gps-works/narration/scene-01.srt",
+      "durationSeconds": 12.768,
+      "narration": "Ever wondered how your phone knows exactly where you are? It listens to GPS: a constellation of satellites circling high above Earth, each one constantly beaming radio signals down to the ground."
+    },
+    {
+      "id": "scene-2",
+      "title": "Measuring the Distance",
+      "audioFile": "public/generated/how-gps-works/narration/scene-02.mp3",
+      "subtitleFile": "public/generated/how-gps-works/narration/scene-02.srt",
+      "durationSeconds": 17.712,
+      "narration": "Your phone's receiver times how long each signal takes to arrive from a satellite. Multiply that travel time by the speed of light, and you get your distance to that satellite. One distance alone isn't enough, but signals from four satellites intersect to pin your position down."
+    },
+    {
+      "id": "scene-3",
+      "title": "You Are Here",
+      "audioFile": "public/generated/how-gps-works/narration/scene-03.mp3",
+      "subtitleFile": "public/generated/how-gps-works/narration/scene-03.srt",
+      "durationSeconds": 12.576,
+      "narration": "Where those distance circles overlap is your position, calculated in a heartbeat. Your phone then drops that spot onto a map, and there it is: the little blue dot showing exactly where you're standing."
+    }
+  ]
+}

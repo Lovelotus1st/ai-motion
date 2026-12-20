@@ -1,15 +1,16 @@
-"""Build a deterministic frame timeline for the how-internet-works video.
+"""Build a deterministic frame timeline for a project's video.
 
 Experiment 4, step 3: narration-driven timeline.
 
-Reads the video plan and the measured narration metadata, lays each scene out
-on a 30 FPS timeline with a fixed breathing-room gap after each scene's
-narration, validates that every subtitle cue fits inside its scene, and
-writes projects/how-internet-works/timeline.json.
+Reads the video plan and the measured narration metadata for the project
+selected via --project, lays each scene out on a 30 FPS timeline with a fixed
+breathing-room gap after each scene's narration, validates that every subtitle
+cue fits inside its scene, and writes projects/<slug>/timeline.json.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
@@ -17,15 +18,11 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from paths import PROJECT_ROOT, add_project_arg, resolve_project
+
 FPS = 30
 PAD_SECONDS = 0.4
 EPSILON_SECONDS = 0.05  # tolerance for subtitle fit checks
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-PROJECT_DIR = PROJECT_ROOT / "projects" / "how-internet-works"
-VIDEO_PLAN_PATH = PROJECT_DIR / "video_plan.json"
-NARRATION_METADATA_PATH = PROJECT_DIR / "narration_metadata.json"
-TIMELINE_PATH = PROJECT_DIR / "timeline.json"
 
 # Media assets live under Remotion's public directory; timeline references are
 # relative to that directory (staticFile-compatible).
@@ -82,8 +79,12 @@ def seconds_to_frames(seconds: float) -> int:
 
 
 def main() -> int:
-    plan = json.loads(VIDEO_PLAN_PATH.read_text(encoding="utf-8"))
-    metadata = json.loads(NARRATION_METADATA_PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    add_project_arg(parser)
+    paths = resolve_project(parser.parse_args().project)
+
+    plan = json.loads(paths.video_plan_path.read_text(encoding="utf-8"))
+    metadata = json.loads(paths.narration_metadata_path.read_text(encoding="utf-8"))
 
     narration_by_id = {scene["id"]: scene for scene in metadata["scenes"]}
 
@@ -181,11 +182,11 @@ def main() -> int:
             print(f"  - {failure}", file=sys.stderr)
         return 1
 
-    TIMELINE_PATH.write_text(
+    paths.timeline_path.write_text(
         json.dumps(timeline, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    print(f"Timeline written to {TIMELINE_PATH}")
+    print(f"Timeline written to {paths.timeline_path}")
     for scene in scene_entries:
         print(
             f"{scene['id']}: frames {scene['startFrame']}-{scene['endFrame']} "
