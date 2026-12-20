@@ -46,7 +46,16 @@ const orbitPoint = (angle: number) => {
   };
 };
 
-export const GpsTitleScene: React.FC<GenericSceneProps> = ({ scene, topic, index }) => {
+type GpsTitleSceneProps = GenericSceneProps & {
+  illustrationOffsetY?: number;
+};
+
+export const GpsTitleScene: React.FC<GpsTitleSceneProps> = ({
+  scene,
+  topic,
+  index,
+  illustrationOffsetY = 0,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -181,7 +190,15 @@ export const GpsTitleScene: React.FC<GenericSceneProps> = ({ scene, topic, index
         width="100%"
         height="100%"
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        style={{ position: "absolute", inset: 0 }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform:
+            illustrationOffsetY === 0
+              ? undefined
+              : `translateY(${illustrationOffsetY}px) scale(0.84)`,
+          transformOrigin: `${WIDTH / 2}px ${HEIGHT / 2}px`,
+        }}
       >
         <defs>
           <filter id="gps-title-glow" x="-80%" y="-80%" width="260%" height="260%">

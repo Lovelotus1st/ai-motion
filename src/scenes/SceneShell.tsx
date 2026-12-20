@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { TimelineScene } from "../internetTimeline";
 import { COLORS, FONT_STACK, WIDTH } from "../theme";
+import { Starfield, useStarfieldTheme } from "../components/Starfield";
 
 /**
  * Shared chrome for every scene of the InternetExplainer composition:
@@ -31,6 +32,7 @@ export const SceneShell: React.FC<SceneShellProps> = ({
   children,
 }) => {
   const frame = useCurrentFrame();
+  const starfieldTheme = useStarfieldTheme();
 
   const opacity =
     interpolate(frame, [0, SCENE_FADE], [0, 1], clamp) *
@@ -53,6 +55,12 @@ export const SceneShell: React.FC<SceneShellProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: COLORS.background }}>
       {backdrop}
+      {starfieldTheme && (
+        <Starfield
+          backgroundColor={starfieldTheme.background}
+          starColor={starfieldTheme.star}
+        />
+      )}
       <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>
       <div
         style={{
